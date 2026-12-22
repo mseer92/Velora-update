@@ -1,0 +1,62 @@
+{
+  "version": "1.1.0",
+  "minElectron": "45.0.0",
+  "notes": "Первая версия с обновлением по кнопке",
+  "files": [
+    {
+      "path": "main.js",
+      "sha256": "434934c3ad7eb72ba52d2586b7cdabfefb7e32c6147c246b23c1611b0ac8916c",
+      "size": 10580
+    },
+    {
+      "path": "preload.js",
+      "sha256": "46f876a084d30f98a7068590cb0855c4ccee4d8c3cdd879a1dbd876179f1032c",
+      "size": 584
+    },
+    {
+      "path": "index.html",
+      "sha256": "f69fee6b2f81e3f26d4e80856067e5c093aca3b3b5921ce012e116126b01f644",
+      "size": 8951
+    },
+    {
+      "path": "app.js",
+      "sha256": "b3cb8384346487e81391645218c1bc27352015203588d1bc4ab799c074c66c6c",
+      "size": 32508
+    },
+    {
+      "path": "sources.js",
+      "sha256": "04f587e644175c733a18e20d9710de7c4c31adf34212497c89e54d41cd58137d",
+      "size": 5677
+    },
+    {
+      "path": "idb.js",
+      "sha256": "ab9b4e0e9d0d70a8611d53d208fe36f405351a87b16379129435c1fa7a744e4f",
+      "size": 1165
+    },
+    {
+      "path": "music.js",
+      "sha256": "42a418655b74d5a5c9b48014161dd3d9fc4038c75129d53f2769d14104400445",
+      "size": 14532
+    },
+    {
+      "path": "wallpapers.js",
+      "sha256": "45f2269b77e032f80c25da47a76c31c665d9080dc70210d71233cf2eba3699e6",
+      "size": 26515
+    },
+    {
+      "path": "tilefx.js",
+      "sha256": "67cd39d4cea295ef40f8d573d7c08f8978f5845c35f294c52f2a89eb5057872e",
+      "size": 6849
+    },
+    {
+      "path": "style.css",
+      "sha256": "e41f19af7c87b7a0d1482be9a621015217a9490d82f25e4c78acf5fe45418746",
+      "size": 27759
+    },
+    {
+      "path": "package.json",
+      "sha256": "64bbc40016bf928fc031d16c44a6800b3200bd2ad40773c464105c33273a5488",
+      "size": 749
+    }
+  ]
+}

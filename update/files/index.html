@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src blob: 'self'; frame-src *;">
+  <title>Velora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="tabbar" class="gl">
+    <div id="brand" aria-hidden="true"><i></i></div>
+    <div id="tabs"></div>
+    <button id="newtab" class="ib" title="Новая вкладка (Ctrl+T)">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+
+  <div id="toolbar" class="gl">
+    <button id="back" class="ib" title="Назад (Alt+←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="forward" class="ib" title="Вперёд (Alt+→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="reload" class="ib" title="Обновить (F5)">
+      <svg class="i-reload" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      <svg class="i-stop" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button id="home" class="ib" title="Главная"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg></button>
+    <select id="mode" title="Где искать"></select>
+    <div id="omniwrap">
+      <span class="mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+      <input id="omnibox" type="text" placeholder="Введите запрос или адрес сайта" spellcheck="false" autocomplete="off">
+    </div>
+    <select id="netmode" title="Как подключаться к интернету">
+      <option value="direct">Напрямую</option>
+      <option value="system">Системный прокси</option>
+    </select>
+    <button id="updbtn" class="ib" title="Обновление программы"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><i class="badge"></i></button>
+    <button id="musicbtn" class="ib" title="Музыка вкл/выкл"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg></button>
+  </div>
+
+  <div id="loadbar"></div>
+
+  <main id="content">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div id="errpage" hidden>
+      <div class="errbox gl">
+        <div class="errico"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.4v.1"/></svg></div>
+        <h2 id="errtitle"></h2>
+        <p id="errurl" class="muted"></p>
+        <p id="errmsg"></p>
+        <button id="errretry" class="accent">Повторить сейчас</button>
+      </div>
+    </div>
+
+    <section id="homepage">
+      <canvas id="wp"></canvas>
+      <video id="wpvideo" muted loop autoplay playsinline hidden></video>
+      <img id="wpimg" alt="" hidden>
+      <div id="wpdim"></div>
+
+      <div class="ntp">
+        <h1>Velora</h1>
+        <div class="tagline">Один запрос — десятки источников</div>
+
+        <div class="pill">
+          <span class="mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+          <input id="homeinput" type="text" placeholder="Поиск по выбранным источникам или адрес сайта" spellcheck="false" autocomplete="off">
+          <button id="homego" class="go" title="Искать">Найти</button>
+        </div>
+
+        <button id="srctoggle" class="glass small"></button>
+
+        <div id="srcpanel" class="glass" hidden>
+          <div id="cats"></div>
+          <div id="chips"></div>
+          <div class="quick">
+            <button id="selall">Выбрать все в категории</button>
+            <button id="selnone">Снять все</button>
+          </div>
+        </div>
+
+        <div id="tiles"></div>
+      </div>
+
+      <div id="nowplaying" class="glass small" hidden></div>
+      <button id="customize" class="glass small">
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        Обои и музыка
+      </button>
+    </section>
+  </main>
+
+  <!-- Обои и музыка -->
+  <div id="wpmodal" class="modal" hidden>
+    <div class="card">
+      <h2>Обои и музыка</h2>
+
+      <h3>Обои</h3>
+      <div id="wpgrid"></div>
+      <div class="row">
+        <label>Затемнение <input type="range" id="dim" min="0" max="80" step="1"></label>
+      </div>
+      <div class="row">
+        <label>Плавность обоев
+          <select id="fps">
+            <option value="60">60 кадров (максимум)</option>
+            <option value="30">30 кадров (рекомендуется)</option>
+            <option value="15">15 кадров (для слабых ПК)</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="glassblur"> Матовое размытие стекла (красивее, но нагружает слабые ПК)</label>
+      </div>
+      <p class="muted small-note">Если компьютер не успевает, программа сама понизит качество обоев. Для самой лёгкой работы выберите обои «Без обоев».</p>
+      <div class="row">
+        <button id="wpfile">Своё видео или картинка…</button>
+        <input type="file" id="wpinput" accept="video/*,image/*" hidden>
+        <span id="wpname" class="muted"></span>
+      </div>
+
+      <h3>Музыка</h3>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="musicon"> Играть музыку на фоне</label>
+      </div>
+      <div class="row">
+        <label>Громкость <input type="range" id="vol" min="0" max="100" step="1"></label>
+      </div>
+      <div class="row radios">
+        <label class="check"><input type="radio" name="mmode" value="ambient"> «Сад в Киото» — звучит сама: кото, сякухати и храмовый колокол</label>
+        <label class="check"><input type="radio" name="mmode" value="file"> Свой трек</label>
+      </div>
+      <div class="row">
+        <button id="mfile">Выбрать аудиофайл…</button>
+        <input type="file" id="minput" accept="audio/*" hidden>
+        <span id="mname" class="muted"></span>
+      </div>
+      <p class="muted small-note">Музыка «Сад в Киото» создаётся прямо в браузере, каждый раз немного иначе. Когда на сайте включается видео, она сама стихает. Свои файлы остаются на вашем ПК.</p>
+      <div class="actions"><button id="wpclose" class="accent">Готово</button></div>
+    </div>
+  </div>
+
+  <!-- Добавление ярлыка -->
+  <div id="tilemodal" class="modal" hidden>
+    <div class="card narrow">
+      <h2>Новый ярлык</h2>
+      <label class="field">Название<input id="tilename" type="text" placeholder="Например, Почта" autocomplete="off"></label>
+      <label class="field">Адрес сайта<input id="tileurl" type="text" placeholder="mail.ru" autocomplete="off"></label>
+      <div class="actions">
+        <button id="tilecancel">Отмена</button>
+        <button id="tilesave" class="accent">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Обновление -->
+  <div id="updmodal" class="modal" hidden>
+    <div class="card narrow">
+      <h2>Обновление</h2>
+      <p id="updver" class="muted">Версия —</p>
+      <p id="updstate">Нажмите «Проверить».</p>
+      <p id="updnotes" class="muted" hidden></p>
+      <label class="field">Адрес обновлений
+        <input id="updurl" type="text" placeholder="https://raw.githubusercontent.com/имя/репозиторий/main/update" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="actions">
+        <button id="updclose">Закрыть</button>
+        <button id="updcheck">Проверить</button>
+        <button id="updinstall" class="accent" hidden>Обновить</button>
+        <button id="updrestart" class="accent" hidden>Перезапустить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="sources.js"></script>
+  <script src="idb.js"></script>
+  <script src="music.js"></script>
+  <script src="wallpapers.js"></script>
+  <script src="tilefx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
